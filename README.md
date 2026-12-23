@@ -36,7 +36,7 @@ Por decisión de diseño, Prisma Browser utiliza el mismo isotipo triangular fac
 - Modo ligero y control explícito para mantener una pestaña activa. Nada de precargar todas las pestañas restauradas.
 - Controles del sitio para permisos de cámara, micrófono, ubicación, ventanas emergentes, HTTPS y descargas. No eludir advertencias de certificado ni desactivar aislamiento por rendimiento.
 
-No incluir todavía extensiones, cuentas propias, sincronización, integración con la bóveda de Prisma ni gestor propio de contraseñas. Se evaluarán únicamente si no deterioran los objetivos iniciales. Prisma Browser no debe depender de Prisma AI para navegar.
+No incluir todavía extensiones instalables por el usuario, cuentas propias, sincronización, integración con la bóveda de Prisma ni gestor propio de contraseñas. Se evaluarán únicamente si no deterioran los objetivos iniciales. Prisma Browser no debe depender de Prisma AI para navegar.
 
 ## 3. Arquitectura candidata
 
@@ -57,6 +57,20 @@ No desarrollar un motor HTML/JS propio ni mantener un fork completo de Chromium 
 
 Usar señales del motor y memoria disponible para decidir cuándo reducir actividad. Una pestaña suspendida no equivale a una descargada: ambas deben tener indicadores distintos. En reposo no ejecutar IA, consultas permanentes ni procesos de mantenimiento pesados. Al cerrar, liberar las instancias y verificar que no permanezcan procesos propios sin una actividad explícita en curso; no terminar procesos compartidos de otras aplicaciones.
 
+### Bloqueador de anuncios integrado (estilo Brave Shields)
+
+Requisito de Prisma Browser para Windows y Android: bloquear publicidad y rastreadores de forma local, con una protección incorporada y activada por defecto. No exigir instalar una extensión externa, contratar un servicio, registrar una cuenta ni enviar el historial a servidores de clasificación.
+
+- Bloqueo de solicitudes antes de descargar recursos publicitarios y de seguimiento; ocultación cosmética de elementos sobrantes cuando sea necesaria. Las ventanas emergentes y redirecciones abusivas se tratan sin impedir las legítimas.
+- Un icono discreto con estado, contador por página y opción de desactivar temporalmente o permitir un sitio. No alterar el aislamiento del navegador al usar una excepción.
+- Evaluar listas mantenidas como EasyList y EasyPrivacy con avisos/licencias de cada versión. Un único conjunto de reglas compilado y compartido entre pestañas, sin analizar todas las listas desde cero por solicitud. Actualizaciones de listas verificadas, de tamaño/frecuencia acotados, fuera de la carga crítica; conservar la última versión válida si falla una actualización.
+- Candidato de investigación: [adblock-rust](https://github.com/brave/adblock-rust), motor de Brave (MPL-2.0) con filtrado de red y cosmético. Revisar integraciones y licencias antes de adoptar. No portar Brave completo.
+- Windows: evaluar el filtro de solicitudes de [WebView2](https://learn.microsoft.com/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2) y la cobertura de solicitudes de páginas y workers. El manejador puede retrasar solicitudes, así que medir su coste y no bloquear el hilo de interfaz. No prometer equivalencia con Shields sin validación.
+- Android: evaluar bloqueo del motor y una [WebExtension integrada en GeckoView](https://mozilla.github.io/geckoview/consumer/docs/web-extensions) si se necesitan reglas publicitarias adicionales, sin instalación por el usuario. Medir memoria, cobertura y permisos; protección local sin exponer puente nativo a páginas de terceros.
+- Pruebas: fixture local con anuncios, rastreadores y recursos legítimos; confirmar que lo bloqueado no fue descargado, no solo ocultado. Comparar mismo navegador con bloqueo activo/inactivo (RAM total, CPU, tiempo de carga, bytes transferidos) y verificar excepciones y sitios reales esenciales. No garantizar bloqueo universal de anuncios de video, contenido patrocinado ni evasión de restricciones de acceso. Si un sitio falla, informar y permitir una excepción elegida por el usuario.
+
+El objetivo es que el propio bloqueador reduzca trabajo de página sin convertirse en otro proceso pesado. La función está diseñada, aún no implementada ni verificada.
+
 ## 5. Plan de rendimiento antes de ampliar el producto
 
 **Lote 0: Medición de referencia.** Comparar en el mismo PC y teléfono, con versiones anotadas, Edge (incluida su suspensión configurada), Chrome y Brave, cuando estén disponibles. No cerrar programas del usuario para obtener resultados artificiales. Usar perfiles de prueba y un contenido equivalente, sin credenciales ni datos privados.
@@ -64,6 +78,8 @@ Usar señales del motor y memoria disponible para decidir cuándo reducir activi
 **Lote 1: Prototipo mínimo en Windows.** Una ventana, una página, pestañas limitadas, suspensión/descarga explícita y reapertura. Comprobar compatibilidad antes de añadir extras.
 
 **Lote 2: Comparación y política automática.** Probar la gestión de pestañas con límites configurables; verificar que no interrumpe formularios, llamadas, descargas o escenas de trabajo, y que recuperar pestañas no genera una ráfaga de carga.
+
+**Lote 2B: Bloqueador nativo.** Comparar candidatos y probar el bloqueo integrado con mediciones activo/inactivo, antes de ampliar la interfaz.
 
 **Lote 3: Prototipo Android.** Repetir las pruebas de memoria y navegación con GeckoView; incluir rotación, tablets, proceso suspendido por Android y restauración.
 
