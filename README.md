@@ -23,6 +23,10 @@ La eficiencia debe lograrse sin convertir el navegador en una aplicación rudime
 - Probar la interfaz en una aplicación real: claridad de estados, respuesta al toque/clic, contraste, errores recuperables, estabilidad tras sesiones prolongadas y facilidad para encontrar las funciones principales. Una captura atractiva por sí sola no es evidencia de rendimiento.
 - Una mejora solo se considera aceptable si mantiene la compatibilidad y calidad de uso. No recortar funciones esenciales para aprobar artificialmente una prueba ni confundir una maqueta con un producto terminado.
 
+### Identidad visual compartida con Prisma AI
+
+Por decisión de diseño, Prisma Browser utiliza el mismo isotipo triangular facetado de Prisma AI, sin rediseñarlo ni sustituirlo por la mascota Cristal vivo. El [SVG maestro](assets/brand/prisma-logo.svg) es una copia exacta del recurso vectorial oficial de marca (fondo transparente, gradiente azul hielo/cian hacia lavanda/violeta). Derivar los iconos de Windows, Android y la interfaz de ese único recurso, preservando su geometría, proporciones y colores. Usar el nombre «Prisma Browser» para distinguir el producto. Validar legibilidad a tamaños pequeños y contraste en los temas; no usar un resplandor permanente ni una animación para mostrar el logo. El recurso está respaldado; todavía no se ha integrado en aplicaciones compiladas.
+
 ## 2. Alcance del primer prototipo
 
 - Barra de dirección y búsqueda, atrás, adelante, recargar y pestañas.
