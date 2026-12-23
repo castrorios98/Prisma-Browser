@@ -46,6 +46,8 @@ No incluir todavía extensiones instalables por el usuario, cuentas propias, sin
 
 ## 3. Arquitectura candidata
 
+**Actualización PB-001 (investigación, pendiente de pruebas):** Firefox/Gecko completo es el candidato preferente de compatibilidad en Windows; WebView2 permanece experimental, no respaldo diario confirmado. La tabla conserva las primeras opciones históricas evaluadas. Ver la revisión de PB-001 antes de elegir, descargar o compilar un motor. No se ha seleccionado una arquitectura definitiva.
+
 | Plataforma | Primera opción | Motivo y límite |
 |---|---|---|
 | Windows | Aplicación nativa C# (WPF) + WebView2 Evergreen, un entorno compartido | Aprovecha el motor instalado y permite suspender WebViews. Sigue siendo un motor Chromium; no garantiza ahorro. |
@@ -119,6 +121,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 - [Investigación y selección del motor para Windows (PB-001)](docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación WebView2, Gecko, CEF y Chromium completo; autenticación de Google; pruebas reproducibles; reutilización Android; recomendación y riesgos.
 
+- [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
+
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
 - [Microsoft: pestañas en suspensión de Edge](https://support.microsoft.com/es-es/edge/learn-about-performance-features-in-microsoft-edge)
@@ -126,4 +130,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+**Siguiente paso propuesto:** evaluar una ruta viable de personalización y mantenimiento de Firefox, comparar el coste de almacenamiento y actualizaciones, realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
