@@ -1,1 +1,85 @@
-# Prisma-Browser
+# Prisma Browser
+
+Navegador ligero para Windows y Android, con prioridad en el consumo de memoria, la facilidad de uso y la compatibilidad con la web actual. Proyecto del ecosistema Prisma.
+
+**Estado: diseño inicial.** Todavía no existe un navegador implementado ni se han realizado mediciones de este proyecto. Los objetivos de rendimiento son metas de ensayo, no resultados garantizados.
+
+## 1. Objetivo
+
+Navegar sin ocupar recursos innecesarios que podrían utilizar otras aplicaciones. No basta con una interfaz minimalista: el navegador debe conservar menos páginas ejecutándose a la vez y demostrar un menor impacto sobre el equipo.
+
+- Interfaz nativa sencilla y adaptable a Windows y Android (incluidas tablets).
+- Sin noticias, recomendaciones, asistentes IA en segundo plano, precargas ni sincronización obligatoria.
+- Funcionamiento básico sin servicios de pago. Las páginas en línea seguirán necesitando conexión.
+- Seguridad, compatibilidad y actualizaciones del motor no se sacrifican a cambio de memoria.
+
+## 2. Alcance del primer prototipo
+
+- Barra de dirección y búsqueda, atrás, adelante, recargar y pestañas.
+- Favoritos, historial local, gestión de descargas y navegación privada con aislamiento adecuado.
+- Restauración de direcciones y sesión de pestañas tras cerrar o reiniciar el navegador.
+- Indicador de memoria del navegador completo y estado visible de cada pestaña.
+- Modo ligero y control explícito para mantener una pestaña activa. Nada de precargar todas las pestañas restauradas.
+- Controles del sitio para permisos de cámara, micrófono, ubicación, ventanas emergentes, HTTPS y descargas. No eludir advertencias de certificado ni desactivar aislamiento por rendimiento.
+
+No incluir todavía extensiones, cuentas propias, sincronización, integración con la bóveda de Prisma ni gestor propio de contraseñas. Se evaluarán únicamente si no deterioran los objetivos iniciales. Prisma Browser no debe depender de Prisma AI para navegar.
+
+## 3. Arquitectura candidata
+
+| Plataforma | Primera opción | Motivo y límite |
+|---|---|---|
+| Windows | Aplicación nativa C# (WPF) + WebView2 Evergreen, un entorno compartido | Aprovecha el motor instalado y permite suspender WebViews. Sigue siendo un motor Chromium; no garantiza ahorro. |
+| Android | Kotlin + GeckoView y los componentes mínimos necesarios | Motor de Firefox diseñado para navegadores. No usar Android WebView como sustituto automático de un navegador completo. GeckoView se distribuye con la app y necesita actualizaciones periódicas. |
+
+No desarrollar un motor HTML/JS propio ni mantener un fork completo de Chromium o Firefox como primer paso. Evaluar compatibilidad antes de elegir definitivamente. En Windows, verificar especialmente inicio de sesión en Google y otros proveedores, reproducción protegida, descarga y permisos: una WebView integrada puede encontrarse con restricciones de OAuth o capacidades distintas de un navegador completo. No simular otro navegador para saltar esas restricciones; si no cumple la compatibilidad necesaria, comparar una alternativa basada en un motor de navegador completo.
+
+## 4. Gestión de pestañas y memoria
+
+1. **Activa:** página en uso normal.
+2. **Protegida:** marcada por el usuario o durante actividad relevante reconocida (audio, descarga, llamada, etc.). No suspender automáticamente.
+3. **Suspendida:** pausar actividad de una página oculta conservando su sesión cuando el motor lo permita. La liberación efectiva de memoria se mide, no se presume.
+4. **Descargada:** cerrar el objeto de navegación y conservar los datos mínimos autorizados para reabrir (URL, título y estado recuperable). Destruir una página puede perder formularios o estado de aplicaciones; advertirlo, respetar pestañas fijadas y ofrecer una acción explícita. No prometer restauración exacta de formularios.
+5. **Recuperación:** reabrir progresivamente al seleccionar una pestaña; no resucitar todas al mismo tiempo. Distinguir un cierre normal de la terminación de un proceso por el sistema.
+
+Usar señales del motor y memoria disponible para decidir cuándo reducir actividad. Una pestaña suspendida no equivale a una descargada: ambas deben tener indicadores distintos. En reposo no ejecutar IA, consultas permanentes ni procesos de mantenimiento pesados. Al cerrar, liberar las instancias y verificar que no permanezcan procesos propios sin una actividad explícita en curso; no terminar procesos compartidos de otras aplicaciones.
+
+## 5. Plan de rendimiento antes de ampliar el producto
+
+**Lote 0: Medición de referencia.** Comparar en el mismo PC y teléfono, con versiones anotadas, Edge (incluida su suspensión configurada), Chrome y Brave, cuando estén disponibles. No cerrar programas del usuario para obtener resultados artificiales. Usar perfiles de prueba y un contenido equivalente, sin credenciales ni datos privados.
+
+**Lote 1: Prototipo mínimo en Windows.** Una ventana, una página, pestañas limitadas, suspensión/descarga explícita y reapertura. Comprobar compatibilidad antes de añadir extras.
+
+**Lote 2: Comparación y política automática.** Probar la gestión de pestañas con límites configurables; verificar que no interrumpe formularios, llamadas, descargas o escenas de trabajo, y que recuperar pestañas no genera una ráfaga de carga.
+
+**Lote 3: Prototipo Android.** Repetir las pruebas de memoria y navegación con GeckoView; incluir rotación, tablets, proceso suspendido por Android y restauración.
+
+### Casos repetibles
+
+| Caso | Qué comprobar |
+|---|---|
+| Apertura y reposo con una página local ligera | Memoria tras estabilización, CPU en reposo y tiempo de inicio. |
+| 1, 5 y 15 páginas equivalentes | Huella completa de memoria, CPU, rapidez y contenido visible. |
+| Pestañas inactivas tras suspensión y descarga | Memoria que realmente se libera, latencia de reapertura y estabilidad. |
+| Sitios modernos de referencia | Búsqueda, GitHub, correo web, video, formularios, autenticación, permisos y descargas. |
+| Trabajo simultáneo y presión de memoria | Navegar mientras otra aplicación tiene carga representativa, sin cerrarla ni reiniciarla. |
+| Cierre y reinicio | Sesión recuperada de forma perezosa y ausencia de procesos propios innecesarios. |
+
+Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso principal y todos sus procesos descendientes (motor, GPU y renderizadores), y registrar memoria disponible del sistema. No sumar páginas compartidas como si fueran memoria privada; en Windows registrar memoria privada/comprometida y memoria del sistema; en Android registrar PSS total del navegador y renderizadores. Presentar frío/caliente por separado y anotar cualquier proceso ajeno que altere el resultado. El tamaño del instalador no mide RAM.
+
+### Metas iniciales, sujetas a evidencia
+
+- Aspirar a **150–300 MB** de huella del navegador en un caso mínimo en reposo; si no es alcanzable, informar lo medido y por qué, sin minimizar el conteo.
+- Como criterio provisional para continuar: buscar **al menos 30% menos memoria** que la mejor referencia en el ensayo de varias pestañas inactivas, con una experiencia aún usable. No es un límite universal para páginas pesadas ni una promesa comercial.
+- Mantener navegación y funciones clave. Si el prototipo solo ahorra memoria rompiendo sitios, perdiendo formularios o ralentizando insoportablemente la reapertura, no supera la prueba.
+- No anunciar superioridad frente a otros navegadores hasta contar con resultados reproducibles. Si una configuración de un navegador existente iguala o supera la propuesta, reconsiderar el desarrollo.
+
+## 6. Fuentes técnicas iniciales
+
+- [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
+- [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
+- [Microsoft: pestañas en suspensión de Edge](https://support.microsoft.com/es-es/edge/learn-about-performance-features-in-microsoft-edge)
+- [Mozilla: GeckoView](https://mozilla.github.io/geckoview/)
+- [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
+- [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
+
+**Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
