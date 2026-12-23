@@ -117,7 +117,7 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 - [Investigación de funcionamiento correcto y eficiencia](docs/INVESTIGACION-FUNCIONAMIENTO-Y-EFICIENCIA-20261223.md): arquitectura de pestañas, medición multiproceso, estabilidad, seguridad y 12 casos de aceptación. Complementa el plan por lotes.
 
-- [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
+- [Investigación y selección del motor para Windows (PB-001)](docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación WebView2, Gecko, CEF y Chromium completo; autenticación de Google; pruebas reproducibles; reutilización Android; recomendación y riesgos.
 
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
