@@ -45,7 +45,7 @@ No incluir todavía extensiones instalables por el usuario, cuentas propias, sin
 | Windows | Aplicación nativa C# (WPF) + WebView2 Evergreen, un entorno compartido | Aprovecha el motor instalado y permite suspender WebViews. Sigue siendo un motor Chromium; no garantiza ahorro. |
 | Android | Kotlin + GeckoView y los componentes mínimos necesarios | Motor de Firefox diseñado para navegadores. No usar Android WebView como sustituto automático de un navegador completo. GeckoView se distribuye con la app y necesita actualizaciones periódicas. |
 
-No desarrollar un motor HTML/JS propio ni mantener un fork completo de Chromium o Firefox como primer paso. Evaluar compatibilidad antes de elegir definitivamente. En Windows, verificar especialmente inicio de sesión en Google y otros proveedores, reproducción protegida, descarga y permisos: una WebView integrada puede encontrarse con restricciones de OAuth o capacidades distintas de un navegador completo. No simular otro navegador para saltar esas restricciones; si no cumple la compatibilidad necesaria, comparar una alternativa basada en un motor de navegador completo.
+No desarrollar un motor HTML/JS propio ni mantener un fork completo de Chromium o Firefox como primer paso. Evaluar compatibilidad antes de elegir definitivamente. En Windows, verificar especialmente autenticación, reproducción protegida, descarga y permisos. Microsoft documenta que [la autenticación de Google está deshabilitada en WebViews integradas, incluido WebView2](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/browser-features). Por tanto, WebView2 solo es candidato de ensayo: si no admite el inicio de sesión legítimo de un servicio esencial, evaluar una base de navegador completo antes de adoptar el motor como versión de uso diario. No simular otro navegador para saltar esas restricciones; si no cumple la compatibilidad necesaria, comparar una alternativa basada en un motor de navegador completo.
 
 ## 4. Gestión de pestañas y memoria
 
@@ -104,6 +104,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - No anunciar superioridad frente a otros navegadores hasta contar con resultados reproducibles. Si una configuración de un navegador existente iguala o supera la propuesta, reconsiderar el desarrollo.
 
 ## 6. Fuentes técnicas iniciales
+
+- [Cierre de alcance de uso diario y compatibilidad](docs/ALCANCE-USO-DIARIO-Y-COMPATIBILIDAD-20261223.md): requisitos esenciales y futuros, puerta de motor Windows, Android/tablet, PWA, distribución y recorridos de aceptación.
 
 - [Quejas de usuarios de navegadores y mejoras](docs/QUEJAS-DE-USUARIOS-Y-MEJORAS-20261223.md): problemas reales reportados, controles para usuarios y casos de regresión; complementar los lotes existentes sin añadir motores.
 
