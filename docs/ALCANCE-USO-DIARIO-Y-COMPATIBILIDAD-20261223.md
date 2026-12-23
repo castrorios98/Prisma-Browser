@@ -69,9 +69,9 @@ Fuente: [Android: aplicaciones adaptables](https://developer.android.com/develop
 - Definir la licencia del proyecto antes de ofrecer uso/distribución a terceros; publicación del repositorio no fija una licencia. Incluir avisos de dependencias y listas del bloqueador. No publicar datos de navegación, llaves, perfiles, tokens o material privado. No contratar servidores, tiendas ni certificados pagos sin autorización.
 - No exigir sincronización ni cuenta para usar el navegador. No usar una restricción de licencia como excusa para copiar una app completa o su marca.
 
-## 6. Qué dejar previsto, pero no implementar de inicio (P2)
+## 6. Pospuesto: funciones no esenciales (P2)
 
-Estas son posibilidades que pueden diseñarse con interfaces pequeñas y límites claros más adelante, sin cargar componentes inactivos. No implica aprobación automática:
+Por decisión del propietario, Prisma Browser debe permanecer minimalista y profesional, con las funciones fundamentales de uso cotidiano. Estos candidatos quedan pospuestos y fuera del trabajo activo; conservarlos como motivos de descarte o evaluación futura no autoriza asignar tareas ni añadir botones. Revisarlos solo si surge una necesidad concreta del usuario y se mantiene la ligereza:
 
 - Sincronización opcional de favoritos/pestañas/preferencias entre PC y Android (con privacidad, cifrado, conflictos y costo por definir); importación manual primero.
 - Integración con Prisma AI o la futura bóveda para permisos y autorrelleno, con autorización por cuenta, acceso mínimo y navegador autónomo cuando Prisma AI esté apagado. No crear un segundo gestor propio de contraseñas ni un puente que exponga datos de la bóveda al sitio.
@@ -93,4 +93,4 @@ Añadir estos recorridos a los casos existentes, reutilizando las pruebas PB cor
 | U7: actualización | Actualizar una copia de prueba con favoritos, pestañas normales y preferencias, verificar versiones y migración; no restaurar privada. |
 | U8: salida e inicio | Cerrar todas las ventanas sin trabajo protegido, verificar procesos propios, reabrir con sesión normal perezosa o inicio limpio según configuración. UI local utilizable sin conexión. |
 
-**Criterio de congelación de alcance:** los requisitos P0/P1 anteriores permiten comenzar el desarrollo con un objetivo real, sin esperar a inventar todos los extras. Priorizar las pruebas de compatibilidad inicial y consumo; después implementar funciones P1 por lotes. P2 se conserva como horizonte, no como requisito de la primera entrega. Futuros hallazgos se contrastan con esta matriz antes de añadir trabajo. Diseñado no significa implementado; reconocer qué ha pasado pruebas reales.
+**Criterio de congelación de alcance:** los requisitos P0/P1 anteriores permiten comenzar el desarrollo con un objetivo real, sin esperar a inventar todos los extras. Priorizar las pruebas de compatibilidad inicial y consumo; después implementar funciones P1 por lotes. P2 queda pospuesto, no se programa como horizonte obligatorio ni se incluye en la primera entrega. La revisión futura depende de una necesidad concreta. Futuros hallazgos se contrastan con esta matriz antes de añadir trabajo. Diseñado no significa implementado; reconocer qué ha pasado pruebas reales.
