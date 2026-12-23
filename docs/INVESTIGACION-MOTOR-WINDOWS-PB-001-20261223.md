@@ -139,3 +139,15 @@ Componentes no reutilizables directamente:
 - **Condición de salida:** si WebView2 no permite el uso legítimo de servicios esenciales, o si Firefox/Chromium resulta demasiado pesado para equipos modestos, detener la ampliación y repetir la comparación con mediciones reales antes de elegir otra base.
 
 No se han ejecutado pruebas ni implementado nada. Esta investigación no autoriza instalación, gastos, fusión ni despliegue.
+
+## 9. Revisión técnica de PB-001 (23 de diciembre de 2026)
+
+Se verifica la entrega original `ba36efe`. Se acepta como investigación documental, no como decisión final de motor ni como prueba de rendimiento.
+
+- Firefox completo pasa a ser el candidato preferente para estudiar compatibilidad. El Firefox original permite comparar su descarga de pestañas (https://support.mozilla.org/en-US/kb/unload-inactive-tabs-save-system-memory-firefox), pero eso no demuestra que un derivado de Prisma tenga menor consumo. Incluir Firefox sin modificar como referencia obligatoria además de los navegadores Chromium disponibles.
+- WebView2 se mantiene únicamente como candidato experimental. La autenticación externa de una aplicación puede devolver tokens a esa aplicación, pero no proporciona por sí sola una sesión web de Google dentro de un navegador embebido. Microsoft confirma la restricción (https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/browser-features). No se considera un respaldo apto para uso diario hasta superar la compatibilidad legítima sin transferir cookies, falsificar identidad o abrir el trabajo cotidiano en otro navegador.
+- La mención de WebView2 en la sección 6 describe la alternativa evaluada, no la arquitectura preferente. El bloqueo nativo requiere estudiar una integración real con Firefox si se elige esa base; no se da por válido el adaptador WebView2 ni se descarta la protección nativa de Firefox sin comparar cobertura y coste.
+- Antes de clonar o compilar: investigar el modo Artifact Build de Firefox para cambios de interfaz sin modificar el motor, sus límites para distribuir y mantener un producto, su ruta de actualizaciones y la marca/licencias. La guía oficial exige al menos 40 GB libres para el entorno de construcción (https://source.firefox.dev/docs/setup/windows_build.html); no asumir ese coste para el navegador instalado ni descargarlo todavía. No cambiar exclusiones de antivirus.
+- Siguiente paso propuesto: comparar una ruta de personalización mínima sobre Firefox mantenido y la viabilidad de una versión distribuible, definir qué se puede reutilizar y el presupuesto de disco/build/actualizaciones; después medir la referencia sin modificar el código, con perfiles ficticios y permiso para cualquier instalación necesaria. Mantener los criterios de compatibilidad y memoria existentes.
+
+Sin instalación, pruebas, programación, fusión, despliegue ni gastos en esta revisión.
