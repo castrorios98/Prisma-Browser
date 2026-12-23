@@ -105,6 +105,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
+
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
 - [Microsoft: pestañas en suspensión de Edge](https://support.microsoft.com/es-es/edge/learn-about-performance-features-in-microsoft-edge)
