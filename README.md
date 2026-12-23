@@ -13,6 +13,16 @@ Navegar sin ocupar recursos innecesarios que podrían utilizar otras aplicacione
 - Funcionamiento básico sin servicios de pago. Las páginas en línea seguirán necesitando conexión.
 - Seguridad, compatibilidad y actualizaciones del motor no se sacrifican a cambio de memoria.
 
+## Criterio de calidad del producto
+
+La eficiencia debe lograrse sin convertir el navegador en una aplicación rudimentaria. La experiencia debe ser moderna, profesional, rápida, estable y fácil de usar, en PC y Android.
+
+- Diseño visual propio, claro y cuidado: tipografía legible, proporciones coherentes, buena organización de pestañas y controles, temas claro/oscuro, iconos consistentes, soporte de teclado y adaptación a pantallas grandes o pequeñas.
+- El diseño no depende de efectos costosos: evitar animaciones permanentes, fondos con desenfoque que se recalculan continuamente y capas innecesarias. Preferir controles nativos y transiciones breves; respetar la reducción de movimiento.
+- Optimizar de forma comprobable el arranque, navegación, cambios entre pestañas, recuperación, desplazamiento, CPU, RAM, GPU y batería. Priorizar los mayores costos medidos, evitar degradar la fluidez y no desactivar la aceleración gráfica o las protecciones de seguridad a ciegas.
+- Probar la interfaz en una aplicación real: claridad de estados, respuesta al toque/clic, contraste, errores recuperables, estabilidad tras sesiones prolongadas y facilidad para encontrar las funciones principales. Una captura atractiva por sí sola no es evidencia de rendimiento.
+- Una mejora solo se considera aceptable si mantiene la compatibilidad y calidad de uso. No recortar funciones esenciales para aprobar artificialmente una prueba ni confundir una maqueta con un producto terminado.
+
 ## 2. Alcance del primer prototipo
 
 - Barra de dirección y búsqueda, atrás, adelante, recargar y pestañas.
