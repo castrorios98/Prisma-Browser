@@ -27,6 +27,12 @@ La eficiencia debe lograrse sin convertir el navegador en una aplicación rudime
 
 Por decisión de diseño, Prisma Browser utiliza el mismo isotipo triangular facetado de Prisma AI, sin rediseñarlo ni sustituirlo por la mascota Cristal vivo. El [SVG maestro](assets/brand/prisma-logo.svg) es una copia exacta del recurso vectorial oficial de marca (fondo transparente, gradiente azul hielo/cian hacia lavanda/violeta). Derivar los iconos de Windows, Android y la interfaz de ese único recurso, preservando su geometría, proporciones y colores. Usar el nombre «Prisma Browser» para distinguir el producto. Validar legibilidad a tamaños pequeños y contraste en los temas; no usar un resplandor permanente ni una animación para mostrar el logo. El recurso está respaldado; todavía no se ha integrado en aplicaciones compiladas.
 
+### Alcance minimalista, con calidad profesional (decisión del propietario)
+
+La interfaz principal debe limitarse a las tareas de navegación que la mayoría de personas usa: buscar y abrir webs, pestañas, atrás/adelante/recargar, favoritos, historial, descargas, búsqueda y zoom de página, visualización básica de PDF, navegación privada y protección de anuncios. Mantener la barra limpia, con controles familiares y un menú corto; no incluir paneles permanentes, barras laterales, herramientas de IA ni funciones promocionales. Las opciones de privacidad, memoria, permisos y accesibilidad se ofrecen en ajustes o controles discretos cuando son necesarias. En Android y tablet se conserva la misma experiencia.
+
+La calidad del motor, seguridad, restauración, compatibilidad y optimización siguen siendo obligatorias, aunque no se conviertan en botones o funciones visibles. Los extras P2 del documento de alcance están **pospuestos**, no son tareas de la primera versión ni se implementarán por defecto. Para añadir una función debe existir una necesidad concreta y demostrar que no compromete la ligereza. No convertir el navegador en una segunda Prisma AI.
+
 ## 2. Alcance del primer prototipo
 
 - Barra de dirección y búsqueda, atrás, adelante, recargar y pestañas.
