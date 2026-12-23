@@ -105,6 +105,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Quejas de usuarios de navegadores y mejoras](docs/QUEJAS-DE-USUARIOS-Y-MEJORAS-20261223.md): problemas reales reportados, controles para usuarios y casos de regresión; complementar los lotes existentes sin añadir motores.
+
 - [Investigación de funcionamiento correcto y eficiencia](docs/INVESTIGACION-FUNCIONAMIENTO-Y-EFICIENCIA-20261223.md): arquitectura de pestañas, medición multiproceso, estabilidad, seguridad y 12 casos de aceptación. Complementa el plan por lotes.
 
 - [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
