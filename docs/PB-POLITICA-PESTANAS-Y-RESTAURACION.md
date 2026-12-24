@@ -1,0 +1,22 @@
+# PB · Protección de trabajo y restauración sin cargar todo
+
+24 diciembre 2026. Complementa PB-005C/PB-005D y el plan Android. No se ejecutó ninguna prueba ni se modificó una extensión.
+
+## Nuevos puntos comprobados en documentación oficial
+
+- [Firefox](https://support.mozilla.org/en-US/kb/unload-inactive-tabs-save-system-memory-firefox) ya tiene liberación bajo presión de memoria, con protección de medios, Picture-in-Picture y WebRTC. Comparar contra esta capacidad original; no desactivarla en el producto para mostrar un ahorro artificial.
+- [tabs.discard](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/discard) no descarga la pestaña activa ni una que tenga un beforeunload que vaya a mostrar advertencia. Pero puede devolver éxito sin descargar la activa. autoDiscardable=false protege de descarte automático del navegador, **no impide que una extensión llame explícitamente al descarte**. Por ello Prisma debe verificar permisos y estado de cada pestaña inmediatamente antes del efecto y comprobar estado posterior.
+- [beforeunload](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event) no se dispara de forma fiable, especialmente en móviles. No equivale a «no hay documento sin guardar». No evaluar el contenido de formularios o introducir scripts amplios en webs personales para deducirlo. Si el estado no es comprobable, conservar la pestaña o solicitar un descarte explícito. La vía nativa Gecko podría disponer de señales más ricas: investigar antes de prometer.
+- [tabs.create](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/create) permite representar pestañas que no cargan contenido hasta su activación. Vía candidata para medir restauración perezosa en ensayo aislado; no contar abrir 15 pestañas previamente descargadas como prueba de liberar memoria de 15 páginas ya ejecutadas. La API no permite recrear todos los tipos de URL privilegiadas arbitrarias.
+
+## Política precisa a validar
+
+Conservar activas, fijadas o marcadas «mantener», con audio incluso silenciado, llamadas/compartición conocida, descargas en curso, formularios sin guardar y cualquier candidata con señales desconocidas relevantes. Consultar al motor si existe señal pública verificable. No inferir estado de llamada/descarga únicamente del título o dominio. Revisar cambios justo antes del efecto: la pestaña puede activarse o empezar audio durante la decisión. No permitir que una pestaña privada guarde datos persistentes. Selección por tiempo de última visita (API [tabs.Tab](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) ofrece lastAccessed cuando disponible), recursos y preferencia del usuario. Política conservadora, pausa si ya no hay candidatas, sin escaneo constante, sin duplicar el mecanismo nativo antes de probarlo.
+
+Para PB-005D, usar solo páginas ficticias identificadas explícitamente. Añadir al ensayo una pestaña normal inactiva, una activa, una fijada, una que reproduce sonido sintético autorizado o video silencioso de prueba, una con formulario ficticio que avisa antes de salir y una que tiene cambios sin aviso. La etiqueta de audio puede validarse con fuente legítima existente o fixture no musical autorizado; no añadir medios reales privados. Solicitar descarte automático y comprobar que solo el candidato sin riesgo cambia a discarded. Probar una pestaña que cambia a activa justo al ejecutar. La protección no se considera comprobada si el operador nunca incluyó el caso en la orden. Confirmar reapertura, estado y conservación de texto ficticio; no prometer volver idénticamente a todo sitio web.
+
+## Dos benchmarks distintos
+
+A. 15 páginas verdaderamente cargadas → 14 candidatas inactivas controladas (no mezclar con casos protegidos) → comprobar los estados individuales → medir memoria privada total y reapertura en 3 corridas. B. restaurar 15 URLs sin cargar 14 hasta visita → número de requests iniciales, memoria, tiempo a primera interacción y recuperación de estado legítimo. Separar A y B, mantener Firefox original como referencia; ninguna cifra inicial demuestra ahorro del 30%. Añadir Firefox con liberación nativa tal como viene de fábrica como referencia. Usar perfil sintético, sin modificar preferencias personales ni conseguir métricas bajando aislamiento o seguridad.
+
+Estado: guía de pruebas e investigación de APIs, no solución validada. Mantener bloqueo de PB-005C hasta que el instrumento esté restringido al fixture, invocación explícita, verificación de estados y retirada.
