@@ -21,7 +21,7 @@
 | 4 | 905,7 | 748,6 | 11 |
 | 5 | 654,0 | 654,0 | 11 |
 
-(Mediana de las repeticiones 1-2 y 5: ~654 MiB.)
+(Mediana de las cinco repeticiones: 657,5 MiB a los 30 s y 681,6 MiB a los 120 s. Las repeticiones 3 y 4 se conservan; no hay evidencia suficiente para excluirlas.)
 
 ### Prueba parcial de descarga (no controlada)
 
@@ -74,3 +74,9 @@ Para completar PB-005B se necesita un método confiable de descarga de pestañas
 La prueba parcial sugiere que la descarga de pestañas podría reducir ~8,7% de memoria, pero esto no es suficiente para alcanzar la meta provisional del 30% y no fue verificado.
 
 **No se afirma ahorro de Prisma Browser frente a Firefox original.** La descarga de pestañas inactivas ya es una función nativa de Firefox; cualquier mejora adicional debe medirse contra esa línea base.
+
+## 7. Revisión de la entrega
+
+- Base remota verificada: `663bc843a5945351fc4c91d996b1ad04ff8a34bc` es el ancestro directo de la entrega `be519a6ba9b904884b84bc9a4755a7af6820665b`; continuidad correcta.
+- Los 57 MiB de diferencia corresponden a una observación aislada, no una medida reproducible atribuible a la descarga. No permiten concluir que el objetivo del 30 % sea alcanzable o inalcanzable.
+- Siguiente prueba condicionada a autorización: extensión local temporal, con permisos mínimos, perfiles aislados y verificación individual de `discarded` antes y después. Medir memoria de todos los procesos, instrumentación comparable, reapertura y protección de actividad. No repetir la prueba de carga sin antes demostrar descarga controlada.
