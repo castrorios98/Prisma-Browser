@@ -113,6 +113,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Protección de pestañas y restauración perezosa](docs/PB-POLITICA-PESTANAS-Y-RESTAURACION.md): política conservadora, límites de las señales y ensayos separados para carga/descarga y arranque.
+
 - [Android: sesiones GeckoView y mantenimiento](docs/PB-ANDROID-SESIONES-Y-MANTENIMIENTO.md): distinguir vista oculta de sesión cerrada, preservar estado permitido y medir PSS del conjunto; ruta de actualizaciones verificables para impedir un motor sin soporte.
 
 - [Investigación complementaria: BiDi y bloqueo integrado](docs/PB-005D-INVESTIGACION-BIDI-Y-BLOQUEO.md): vía oficial de ensayo para instalar temporalmente el instrumento sin depender de SendKeys; pendiente validación. DNR y empaquetado como candidatos de bloqueo, sin implementación.
