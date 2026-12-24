@@ -133,4 +133,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [PB-005D: descarte controlado BiDi](docs/ENCARGO-PB-005D-20261224.md). Histórico: bloqueo de conexión superado por PB-005E.
 
 - [PB-005E: endpoint oficial /session y prueba](docs/ENCARGO-PB-005E-20261224.md): entrega publicada y revisada; conexión/navegación reportadas, piloto de descarte preliminar, ensayo 15 incompleto y medición insuficiente.
-- [PB-005F: medición y restauración](docs/ENCARGO-PB-005E-20261224.md#encargo-siguiente-pb-005f-entregado-al-propietario-24-dic-1054-cr): encargo entregado; ejecución pendiente.
+- [PB-005F: medición y restauración](docs/ENCARGO-PB-005E-20261224.md#encargo-siguiente-pb-005f-entregado-al-propietario-24-dic-1054-cr): entrega parcial 5ae6536 revisada: instrumento incompleto; piloto bloqueado y ahorro no demostrado. Cerrado por hoy.
