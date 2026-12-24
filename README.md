@@ -113,6 +113,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Investigación complementaria: BiDi y bloqueo integrado](docs/PB-005D-INVESTIGACION-BIDI-Y-BLOQUEO.md): vía oficial de ensayo para instalar temporalmente el instrumento sin depender de SendKeys; pendiente validación. DNR y empaquetado como candidatos de bloqueo, sin implementación.
+
 - [Descarga nativa PB-005](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): referencia de carga 30/120 s y bloqueo de descarga explícita; revisión y método de ensayo pendiente.
 - [Descarga PB-005B](docs/DESCARGA-PESTANAS-PB-005B-20261223.md): automatización intermitente; cinco mediciones de carga y una observación aislada, sin descarga reproducible.
 - [Descarga PB-005C](docs/DESCARGA-PESTANAS-PB-005C-20261223.md): extensión temporal, descarte reportado de dos pestañas; faltan descarga reproducible de 15, reapertura y protección de actividad.
