@@ -117,7 +117,11 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 - [Investigación de funcionamiento correcto y eficiencia](docs/INVESTIGACION-FUNCIONAMIENTO-Y-EFICIENCIA-20261223.md): arquitectura de pestañas, medición multiproceso, estabilidad, seguridad y 12 casos de aceptación. Complementa el plan por lotes.
 
+- [Investigación y selección del motor para Windows (PB-001)](docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación WebView2, Gecko, CEF y Chromium completo; autenticación de Google; pruebas reproducibles; reutilización Android; recomendación y riesgos.
+- [Estrategia ligera de desarrollo y mantenimiento sobre Firefox (PB-002)](docs/INVESTIGACION-ESTRATEGIA-FIREFOX-PB-002-20261223.md): artifact builds, proyectos derivados, simplificación, bloqueador sobre Gecko, requisitos y ruta de prototipo.
+- [Validación real de Firefox ESR (PB-003B)](docs/VALIDACION-REAL-FIREFOX-ESR-PB-003B-20261223.md): mediciones reales con Firefox ESR 153.9.0, configuración optimizada y conclusión sobre el ahorro.
 - [Medición de liberación de memoria por descarga de pestañas (PB-004)](docs/MEDICION-LIBERACION-MEMORIA-PB-004-20261223.md): datos crudos de Firefox ESR, Edge y Chrome; limitación para descarga controlada de pestañas inactivas.
+- [Prueba de descarga nativa de pestañas en Firefox ESR (PB-005)](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): datos de carga reales y bloqueo documentado para descarga controlada por falta de automatización de UI.
 
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
