@@ -114,7 +114,7 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 ## 6. Fuentes técnicas iniciales
 
 - [Descarga nativa PB-005](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): referencia de carga 30/120 s y bloqueo de descarga explícita; revisión y método de ensayo pendiente.
-- [Descarga PB-005B](docs/DESCARGA-PESTANAS-PB-005B-20261223.md): bloqueo de UI Automation, prueba parcial de descarga (~8,7% reducción) y recomendación para completar la prueba.
+- [Descarga PB-005C](docs/DESCARGA-PESTANAS-PB-005C-20261223.md): extensión temporal creada y verificada con 2 pestañas; carga automática inconsistente en escenarios de 15 pestañas; resultados parciales y recomendación.
 
 - [Medición PB-004](docs/MEDICION-LIBERACION-MEMORIA-PB-004-20261223.md): referencia Firefox con 15 páginas cargadas, comparación preliminar Chrome/Edge, descarga controlada pendiente y revisión.
 

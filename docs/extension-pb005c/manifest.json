@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "PB-005C Tab Discard Test",
+  "version": "1.0",
+  "description": "Minimal extension to test browser.tabs.discard() for PB-005C",
+  "permissions": ["tabs"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pb005c-test@prisma-browser.local"
+    }
+  }
+}
