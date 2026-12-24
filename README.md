@@ -127,3 +127,7 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
 **Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+
+## Encargo preparado — 24 dic 2026
+
+- [PB-005D: descarte controlado BiDi](docs/ENCARGO-PB-005D-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
