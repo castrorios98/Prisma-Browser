@@ -113,6 +113,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Android: sesiones GeckoView y mantenimiento](docs/PB-ANDROID-SESIONES-Y-MANTENIMIENTO.md): distinguir vista oculta de sesión cerrada, preservar estado permitido y medir PSS del conjunto; ruta de actualizaciones verificables para impedir un motor sin soporte.
+
 - [Investigación complementaria: BiDi y bloqueo integrado](docs/PB-005D-INVESTIGACION-BIDI-Y-BLOQUEO.md): vía oficial de ensayo para instalar temporalmente el instrumento sin depender de SendKeys; pendiente validación. DNR y empaquetado como candidatos de bloqueo, sin implementación.
 
 - [Descarga nativa PB-005](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): referencia de carga 30/120 s y bloqueo de descarga explícita; revisión y método de ensayo pendiente.
