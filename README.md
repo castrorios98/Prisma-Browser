@@ -2,7 +2,7 @@
 
 Navegador ligero para Windows y Android, con prioridad en el consumo de memoria, la facilidad de uso y la compatibilidad con la web actual. Proyecto del ecosistema Prisma.
 
-**Estado: diseño inicial.** Todavía no existe un navegador implementado ni se han realizado mediciones de este proyecto. Los objetivos de rendimiento son metas de ensayo, no resultados garantizados.
+**Estado: diseño y ensayos de referencia.** Todavía no existe un navegador Prisma implementado. Se realizaron ensayos preliminares con Firefox ESR; el ahorro del 30% no está demostrado.
 
 ## 1. Objetivo
 
@@ -48,7 +48,7 @@ No incluir todavía extensiones instalables por el usuario, cuentas propias, sin
 
 | Plataforma | Primera opción | Motivo y límite |
 |---|---|---|
-| Windows | Aplicación nativa C# (WPF) + WebView2 Evergreen, un entorno compartido | Aprovecha el motor instalado y permite suspender WebViews. Sigue siendo un motor Chromium; no garantiza ahorro. |
+| Windows | Firefox ESR / Gecko, candidato principal (PB-001/002); WebView2 solo como alternativa condicionada | Se están validando pestañas, compatibilidad y memoria antes de construir una base propia. No garantiza ahorro. |
 | Android | Kotlin + GeckoView y los componentes mínimos necesarios | Motor de Firefox diseñado para navegadores. No usar Android WebView como sustituto automático de un navegador completo. GeckoView se distribuye con la app y necesita actualizaciones periódicas. |
 
 No desarrollar un motor HTML/JS propio ni mantener un fork completo de Chromium o Firefox como primer paso. Evaluar compatibilidad antes de elegir definitivamente. En Windows, verificar especialmente autenticación, reproducción protegida, descarga y permisos. Microsoft documenta que [la autenticación de Google está deshabilitada en WebViews integradas, incluido WebView2](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/browser-features). Por tanto, WebView2 solo es candidato de ensayo: si no admite el inicio de sesión legítimo de un servicio esencial, evaluar una base de navegador completo antes de adoptar el motor como versión de uso diario. No simular otro navegador para saltar esas restricciones; si no cumple la compatibilidad necesaria, comparar una alternativa basada en un motor de navegador completo.
@@ -126,10 +126,11 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+**Siguiente paso:** corregir y completar la medición de referencia PB-005F antes de aprobar el prototipo mínimo. Sin nueva instalación, compilación de Firefox, gastos ni despliegue; licencia de distribución pendiente.
 
 ## Encargo preparado — 24 dic 2026
 
-- [PB-005D: descarte controlado BiDi](docs/ENCARGO-PB-005D-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
+- [PB-005D: descarte controlado BiDi](docs/ENCARGO-PB-005D-20261224.md). Histórico: bloqueo de conexión superado por PB-005E.
 
-- [PB-005E: endpoint oficial /session y prueba](docs/ENCARGO-PB-005E-20261224.md): revisión de entrega previa y encargo preparado. Sin ejecución confirmada.
+- [PB-005E: endpoint oficial /session y prueba](docs/ENCARGO-PB-005E-20261224.md): entrega publicada y revisada; conexión/navegación reportadas, piloto de descarte preliminar, ensayo 15 incompleto y medición insuficiente.
+- [PB-005F: medición y restauración](docs/ENCARGO-PB-005E-20261224.md#encargo-siguiente-pb-005f-entregado-al-propietario-24-dic-1054-cr): encargo entregado; ejecución pendiente.
