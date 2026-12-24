@@ -119,7 +119,7 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 - [Android: sesiones GeckoView y mantenimiento](docs/PB-ANDROID-SESIONES-Y-MANTENIMIENTO.md): distinguir vista oculta de sesión cerrada, preservar estado permitido y medir PSS del conjunto; ruta de actualizaciones verificables para impedir un motor sin soporte.
 
-- [Investigación complementaria: BiDi y bloqueo integrado](docs/PB-005D-INVESTIGACION-BIDI-Y-BLOQUEO.md): vía oficial de ensayo para instalar temporalmente el instrumento sin depender de SendKeys; pendiente validación. DNR y empaquetado como candidatos de bloqueo, sin implementación.
+- [Investigación complementaria: BiDi y bloqueo integrado](docs/PB-005D-INVESTIGACION-BIDI-Y-BLOQUEO.md): vía oficial de ensayo para instalar temporalmente el instrumento sin depender de SendKeys. **Probada y bloqueada:** WebDriver BiDi WebSocket no alcanzable en Firefox ESR 153.9.0 (`ws://localhost:<puerto>/` devuelve HTTP 200 en lugar de upgrade 101), por lo que `webExtension.install`/`uninstall` y el piloto de descarte no se ejecutaron. Véase [acta de evidencia](docs/PB-005D-EVIDENCIA-BLOQUEO-BIDI.md). DNR y empaquetado como candidatos de bloqueo, sin implementación.
 
 - [Descarga nativa PB-005](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): referencia de carga 30/120 s y bloqueo de descarga explícita; revisión y método de ensayo pendiente.
 - [Descarga PB-005B](docs/DESCARGA-PESTANAS-PB-005B-20261223.md): automatización intermitente; cinco mediciones de carga y una observación aislada, sin descarga reproducible.
