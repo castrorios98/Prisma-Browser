@@ -114,7 +114,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 ## 6. Fuentes técnicas iniciales
 
 - [Descarga nativa PB-005](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): referencia de carga 30/120 s y bloqueo de descarga explícita; revisión y método de ensayo pendiente.
-- [Descarga PB-005C](docs/DESCARGA-PESTANAS-PB-005C-20261223.md): extensión temporal creada y verificada con 2 pestañas; carga automática inconsistente en escenarios de 15 pestañas; resultados parciales y recomendación.
+- [Descarga PB-005B](docs/DESCARGA-PESTANAS-PB-005B-20261223.md): automatización intermitente; cinco mediciones de carga y una observación aislada, sin descarga reproducible.
+- [Descarga PB-005C](docs/DESCARGA-PESTANAS-PB-005C-20261223.md): extensión temporal, descarte reportado de dos pestañas; faltan descarga reproducible de 15, reapertura y protección de actividad.
 
 - [Medición PB-004](docs/MEDICION-LIBERACION-MEMORIA-PB-004-20261223.md): referencia Firefox con 15 páginas cargadas, comparación preliminar Chrome/Edge, descarga controlada pendiente y revisión.
 
@@ -143,4 +144,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** PB-005 confirmó referencias de carga pero no pudo activar descarga. Pendiente autorizar y utilizar un método de control verificable en perfil aislado; no repetir la misma medición ni compilar. No se autoriza compilar ni realizar instalaciones adicionales o gastos; ningún producto desplegado. No se ha elegido licencia de distribución.
+**Cierre de jornada:** PB-005C reportó descarte de dos pestañas con extensión temporal autorizada. Falta medir de forma reproducible 15 pestañas, verificar reapertura y protección de actividad. Reanudar únicamente cuando el propietario lo indique con un instrumento restringido al ensayo aislado. No repetir la misma medición de carga ni compilar. No se autoriza realizar instalaciones adicionales o gastos; ningún producto desplegado. No se ha elegido licencia de distribución.
