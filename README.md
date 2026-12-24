@@ -113,6 +113,8 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Bloqueador: caché y actualización de listas](docs/PB-BLOQUEADOR-CACHE-Y-ACTUALIZACIONES.md): reutilizar caché compilada compatible, actualizar únicamente cambios y probar fallos sin perder el conjunto validado; candidato PB-10, no implementado.
+
 - [Protección de pestañas y restauración perezosa](docs/PB-POLITICA-PESTANAS-Y-RESTAURACION.md): política conservadora, límites de las señales y ensayos separados para carga/descarga y arranque.
 
 - [Android: sesiones GeckoView y mantenimiento](docs/PB-ANDROID-SESIONES-Y-MANTENIMIENTO.md): distinguir vista oculta de sesión cerrada, preservar estado permitido y medir PSS del conjunto; ruta de actualizaciones verificables para impedir un motor sin soporte.
