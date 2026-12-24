@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PB-005F Form with beforeunload</title>
+  <script>
+    history.replaceState({ pb005f: "form-beforeunload" }, "", location.href);
+    window.onbeforeunload = function (event) {
+      event.preventDefault();
+      event.returnValue = "PB-005F beforeunload test";
+      return "PB-005F beforeunload test";
+    };
+    document.addEventListener("DOMContentLoaded", function () {
+      var s = document.createElement("div");
+      s.id = "pb005f-sentinel";
+      s.textContent = "SENTINEL-FORM-BEFOREUNLOAD-OK";
+      document.body.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <h1>PB-005F Form with beforeunload</h1>
+  <p id="pb005f-text">Formulario ficticio sucio con antes de salir.</p>
+  <form><input id="pb005f-input" value="sin-cambiar"></form>
+</body>
+</html>

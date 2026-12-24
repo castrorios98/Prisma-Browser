@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "PB-005F Tab Discard/Restore Test",
+  "version": "1.0",
+  "description": "Test-only extension scoped to a fixture window and explicit tab IDs for PB-005F.",
+  "permissions": ["tabs", "downloads", "file:///*"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pb005f-test@prisma-browser.local"
+    }
+  }
+}

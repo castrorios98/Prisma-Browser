@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PB-005F Form dirty without beforeunload</title>
+  <script>
+    history.replaceState({ pb005f: "form-dirty" }, "", location.href);
+    document.addEventListener("DOMContentLoaded", function () {
+      var s = document.createElement("div");
+      s.id = "pb005f-sentinel";
+      s.textContent = "SENTINEL-FORM-DIRTY-OK";
+      document.body.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <h1>PB-005F Form dirty without beforeunload</h1>
+  <p id="pb005f-text">Formulario ficticio sucio sin antes de salir.</p>
+  <form><input id="pb005f-input" value="sin-cambiar"></form>
+</body>
+</html>

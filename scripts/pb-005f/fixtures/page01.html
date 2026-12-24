@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PB-005F Fixture 01</title>
+  <script>
+    history.replaceState({ pb005f: "page01", marker: "01" }, "", location.href);
+    document.addEventListener("DOMContentLoaded", function () {
+      var s = document.createElement("div");
+      s.id = "pb005f-sentinel";
+      s.textContent = "SENTINEL-PAGE01-OK";
+      document.body.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <h1>PB-005F Fixture 01</h1>
+  <p id="pb005f-text">Contenido unico de la pagina 01 para verificar restauracion.</p>
+  <form><input id="pb005f-input" value="inicial"></form>
+</body>
+</html>

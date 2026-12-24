@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PB-005F Audio</title>
+  <script>
+    history.replaceState({ pb005f: "audio" }, "", location.href);
+    var audioCtx = null;
+    var oscillator = null;
+    var gain = null;
+    document.addEventListener("DOMContentLoaded", function () {
+      var s = document.createElement("div");
+      s.id = "pb005f-sentinel";
+      s.textContent = "SENTINEL-AUDIO-OK";
+      document.body.appendChild(s);
+
+      document.getElementById("start-audio").addEventListener("click", function () {
+        if (audioCtx) return;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        oscillator = audioCtx.createOscillator();
+        gain = audioCtx.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = 440;
+        gain.gain.value = 0.03;
+        oscillator.connect(gain);
+        gain.connect(audioCtx.destination);
+        oscillator.start();
+      });
+
+      document.getElementById("stop-audio").addEventListener("click", function () {
+        if (!audioCtx) return;
+        try { oscillator.stop(); } catch (e) {}
+        audioCtx.close();
+        audioCtx = null;
+        oscillator = null;
+        gain = null;
+      });
+    });
+  </script>
+</head>
+<body>
+  <h1>PB-005F Audio</h1>
+  <p id="pb005f-text">Audio sintetico de prueba, sin medios privados.</p>
+  <button id="start-audio" type="button">Iniciar audio</button>
+  <button id="stop-audio" type="button">Detener audio</button>
+  <form><input id="pb005f-input" value="inicial"></form>
+</body>
+</html>
