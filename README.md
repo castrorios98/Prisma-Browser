@@ -138,4 +138,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** Firefox ESR fue instalado con autorización y PB-003B reportó mediciones. No se ha demostrado ahorro de RAM; repetir con carga y estados de pestaña verificados y comparar descarga nativa antes de aprobar un prototipo. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+**Siguiente paso:** Firefox ESR fue instalado con autorización y PB-003B reportó mediciones. No se ha demostrado ahorro de RAM; repetir con carga y estados de pestaña verificados y comparar descarga nativa antes de aprobar un prototipo. No se autoriza compilar ni realizar instalaciones adicionales o gastos; ningún producto desplegado. No se ha elegido licencia de distribución.
