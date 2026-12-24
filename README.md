@@ -46,6 +46,8 @@ No incluir todavía extensiones instalables por el usuario, cuentas propias, sin
 
 ## 3. Arquitectura candidata
 
+**Actualización PB-001/PB-002 (investigación, pendiente de pruebas):** Firefox ESR completo con parches mínimos es el candidato preferente para Windows. WebView2 permanece experimental por sus limitaciones de autenticación. La tabla conserva las primeras opciones históricas evaluadas; no es una arquitectura definitiva. ETP sirve como referencia de privacidad inicial, no como sustituto del bloqueador de anuncios exigido para uso diario. No se ha seleccionado una arquitectura definitiva.
+
 | Plataforma | Primera opción | Motivo y límite |
 |---|---|---|
 | Windows | Aplicación nativa C# (WPF) + WebView2 Evergreen, un entorno compartido | Aprovecha el motor instalado y permite suspender WebViews. Sigue siendo un motor Chromium; no garantiza ahorro. |
@@ -119,6 +121,10 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 - [Estrategia ligera de desarrollo y mantenimiento sobre Firefox (PB-002)](docs/INVESTIGACION-ESTRATEGIA-FIREFOX-PB-002-20261223.md): artifact builds, proyectos derivados, simplificación, bloqueador sobre Gecko, requisitos y ruta de prototipo.
 
+- [Investigación y selección del motor para Windows (PB-001)](docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación de motores, compatibilidad, pruebas y revisión.
+
+- [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
+
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
 - [Microsoft: pestañas en suspensión de Edge](https://support.microsoft.com/es-es/edge/learn-about-performance-features-in-microsoft-edge)
@@ -126,4 +132,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+**Siguiente paso propuesto:** validar la referencia de Firefox original y un perfil de ensayo aislado sin compilar, conforme a PB-002, antes de decidir si merece la pena mantener un derivado propio y aprobar un prototipo. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
