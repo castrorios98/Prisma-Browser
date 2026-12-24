@@ -2,7 +2,7 @@
 
 Navegador ligero para Windows y Android, con prioridad en el consumo de memoria, la facilidad de uso y la compatibilidad con la web actual. Proyecto del ecosistema Prisma.
 
-**Estado: diseño inicial.** Todavía no existe un navegador implementado ni se han realizado mediciones de este proyecto. Los objetivos de rendimiento son metas de ensayo, no resultados garantizados.
+**Estado: diseño inicial.** Todavía no existe un navegador Prisma implementado. PB-003B midió Firefox ESR con perfiles de prueba; no constituye un benchmark de Prisma Browser. Los objetivos de rendimiento son metas de ensayo, no resultados garantizados.
 
 ## 1. Objetivo
 
@@ -45,6 +45,8 @@ La calidad del motor, seguridad, restauración, compatibilidad y optimización s
 No incluir todavía extensiones instalables por el usuario, cuentas propias, sincronización, integración con la bóveda de Prisma ni gestor propio de contraseñas. Se evaluarán únicamente si no deterioran los objetivos iniciales. Prisma Browser no debe depender de Prisma AI para navegar.
 
 ## 3. Arquitectura candidata
+
+**Actualización PB-001/PB-002 (investigación, pendiente de pruebas):** Firefox ESR completo con parches mínimos es el candidato preferente para Windows. WebView2 permanece experimental por sus limitaciones de autenticación. La tabla conserva las primeras opciones históricas evaluadas; no es una arquitectura definitiva. ETP sirve como referencia de privacidad inicial, no como sustituto del bloqueador de anuncios exigido para uso diario. No se ha seleccionado una arquitectura definitiva.
 
 | Plataforma | Primera opción | Motivo y límite |
 |---|---|---|
@@ -111,17 +113,27 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Descarga nativa PB-005](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): referencia de carga 30/120 s y bloqueo de descarga explícita; revisión y método de ensayo pendiente.
+
+- [Medición PB-004](docs/MEDICION-LIBERACION-MEMORIA-PB-004-20261223.md): referencia Firefox con 15 páginas cargadas, comparación preliminar Chrome/Edge, descarga controlada pendiente y revisión.
+
+- [Validación real Firefox ESR (PB-003B)](https://github.com/castrorios98/Prisma-Browser/blob/1f85677283f0bd5e4d04e017091b31efad5406ab/docs/VALIDACION-REAL-FIREFOX-ESR-PB-003B-20261223.md): preferencias probadas sin ahorro claro; las corridas no equivalentes no cuentan como prueba de rendimiento. Revisión técnica y siguiente ensayo.
+
+
+- [Validación de recursos Firefox (PB-003)](https://github.com/castrorios98/Prisma-Browser/blob/cd381d5e1af75695452e4b2fb537645d6145c177/docs/VALIDACION-RECURSOS-FIREFOX-PB-003-20261223.md): procedimiento pendiente; no se encontró Firefox instalado, sin mediciones.
+- [Decisión posterior: único widget Android](https://github.com/castrorios98/Prisma-Browser/blob/main/docs/ALCANCE-USO-DIARIO-Y-COMPATIBILIDAD-20261223.md#único-widget-de-android-barra-de-búsqueda-p1-decisión-del-propietario): requisito de uso diario en móvil y tablet, independiente del ensayo Windows.
+
 - [Cierre de alcance de uso diario y compatibilidad](docs/ALCANCE-USO-DIARIO-Y-COMPATIBILIDAD-20261223.md): requisitos esenciales y futuros, puerta de motor Windows, Android/tablet, PWA, distribución y recorridos de aceptación.
 
 - [Quejas de usuarios de navegadores y mejoras](docs/QUEJAS-DE-USUARIOS-Y-MEJORAS-20261223.md): problemas reales reportados, controles para usuarios y casos de regresión; complementar los lotes existentes sin añadir motores.
 
 - [Investigación de funcionamiento correcto y eficiencia](docs/INVESTIGACION-FUNCIONAMIENTO-Y-EFICIENCIA-20261223.md): arquitectura de pestañas, medición multiproceso, estabilidad, seguridad y 12 casos de aceptación. Complementa el plan por lotes.
 
-- [Investigación y selección del motor para Windows (PB-001)](docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación WebView2, Gecko, CEF y Chromium completo; autenticación de Google; pruebas reproducibles; reutilización Android; recomendación y riesgos.
-- [Estrategia ligera de desarrollo y mantenimiento sobre Firefox (PB-002)](docs/INVESTIGACION-ESTRATEGIA-FIREFOX-PB-002-20261223.md): artifact builds, proyectos derivados, simplificación, bloqueador sobre Gecko, requisitos y ruta de prototipo.
-- [Validación real de Firefox ESR (PB-003B)](docs/VALIDACION-REAL-FIREFOX-ESR-PB-003B-20261223.md): mediciones reales con Firefox ESR 153.9.0, configuración optimizada y conclusión sobre el ahorro.
-- [Medición de liberación de memoria por descarga de pestañas (PB-004)](docs/MEDICION-LIBERACION-MEMORIA-PB-004-20261223.md): datos crudos de Firefox ESR, Edge y Chrome; limitación para descarga controlada de pestañas inactivas.
-- [Prueba de descarga nativa de pestañas en Firefox ESR (PB-005)](docs/DESCARGA-NATIVA-PESTANAS-PB-005-20261223.md): datos de carga reales y bloqueo documentado para descarga controlada por falta de automatización de UI.
+- [Estrategia ligera de desarrollo y mantenimiento sobre Firefox (PB-002)](https://github.com/castrorios98/Prisma-Browser/blob/cd381d5e1af75695452e4b2fb537645d6145c177/docs/INVESTIGACION-ESTRATEGIA-FIREFOX-PB-002-20261223.md): artifact builds, proyectos derivados, simplificación, bloqueador sobre Gecko, requisitos y ruta de prototipo.
+
+- [Investigación y selección del motor para Windows (PB-001)](https://github.com/castrorios98/Prisma-Browser/blob/cd381d5e1af75695452e4b2fb537645d6145c177/docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación de motores, compatibilidad, pruebas y revisión.
+
+- [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
 
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
@@ -130,4 +142,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+**Siguiente paso:** PB-005 confirmó referencias de carga pero no pudo activar descarga. Pendiente autorizar y utilizar un método de control verificable en perfil aislado; no repetir la misma medición ni compilar. No se autoriza compilar ni realizar instalaciones adicionales o gastos; ningún producto desplegado. No se ha elegido licencia de distribución.
