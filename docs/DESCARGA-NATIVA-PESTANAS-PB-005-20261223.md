@@ -12,7 +12,7 @@
 
 - Sistema Windows con aproximadamente 14,6 GB de RAM y 185,6 GB libres en C:.
 - Firefox ESR 153.9.0 instalado oficialmente.
-- Páginas de prueba reutilizadas: `page1.html` a `page15.html` en `C:\Users\jotam\AppData\Local\Temp\kilo\pb004/`, cada una con identificador único, formulario y carga ligera de JavaScript.
+- Páginas de prueba reutilizadas: `page1.html` a `page15.html` en `<carpeta-temporal-de-prueba>/`, cada una con identificador único, formulario y carga ligera de JavaScript.
 - Perfil temporal aislado; no se modificó el perfil personal ni el navegador predeterminado.
 
 ## 3. Datos de carga (15 pestañas, 3 repeticiones)
@@ -60,3 +60,10 @@ Por tanto:
 - Para completar PB-005 se necesita un entorno con control de interfaz (UI Automation, Selenium, Playwright, o similar) que permita clickear en `about:unloads` o en el menú contextual de pestañas de Firefox.
 - Con ese control, se debe repetir: cargar 15 pestañas, medir, descargar 14, medir liberado, reabrir una a una y medir latencia.
 - Solo entonces se podrá determinar si la descarga de pestañas consigue un ahorro útil y si Prisma Browser puede mejorar sobre Firefox nativo.
+
+## 7. Revisión PB-005 (23 diciembre, Costa Rica)
+Mediciones reportadas comprobadas en el documento remoto `1d3a9fd`: mediana de las tres a 30 s = 648,3 MiB y a 120 s = 644,1 MiB; conservar primera corrida alta. No hubo descarga ni medición de reapertura. No confundir base de carga válida con validación de optimización. La tarea anterior prohibía instalar herramientas nuevas, no utilizar capacidades de automatización ya disponibles; no repetir la misma base de carga como siguiente entrega.
+
+Siguiente ensayo, sujeto a autorización: usar la interfaz nativa con ayuda de controles de Windows disponibles o crear exclusivamente una extensión de prueba local temporal que use `browser.tabs.discard()` y compruebe `discarded` y reactivación sobre pestañas identificadas de un perfil aislado. Referencia oficial: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/discard. No descargar extensiones de terceros, no tocar perfiles personales ni mantener la herramienta instalada. La extensión serviría para disparar/medir el mecanismo nativo, no sería una función de producto ni prueba de ahorro exclusivo. Comprobar que el perfil de control incluye el mismo instrumental para contabilizar su coste, que las pestañas protegidas no se descartan y que la reapertura no se multiplica. Si no se autoriza o no puede ejecutarse, detener el lote sin repetir medición.
+
+El SHA `a9bbe262` sí existía en remoto al verificarlo; faltaba sincronizar el remoto en la copia utilizada. Para futuras tareas, comprobar el SHA remoto y obtenerlo en la copia de trabajo antes de crear la rama; si no es accesible, avisar sin cambiar base silenciosamente. Se eliminó la ruta personal del documento vigente, no del historial. Mantener referencias a las revisiones anteriores y alcance Android en main.
