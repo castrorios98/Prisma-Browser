@@ -13,7 +13,7 @@ El intento anterior usó comandos inválidos de BiDi. Corrección:
 | `browsingContext.create` con `url`/`wait` | `browsingContext.create` | solo `type` (p. ej. `tab`) |
 | `webExtension.uninstall` con `extensionId` | `webExtension.uninstall` | `extension` |
 
-Fixtures: URI `file:///...` (p. ej. `file:///C:/Users/jotam/AppData/Local/Temp/kilo/pb005d/fixtures/page01.html`). La extensión se revisó antes de instalar: permiso `tabs`, sin `host_permissions`, sin `discardAllInactive`; el trigger `#discard` descarta las inactivas del alcance (1 en el piloto de 2; 14 en la corrida de 15).
+Fixtures: URI `file:///<fixtures>/page01.html` (p. ej. `%USERPROFILE%\AppData\Local\Temp\kilo\pb005d\fixtures\page01.html`). La extensión se revisó antes de instalar: permiso `tabs`, sin `host_permissions`, sin `discardAllInactive`; el trigger `#discard` descarta las inactivas del alcance (1 en el piloto de 2; 14 en la corrida de 15).
 
 ## 2. Piloto de 2 pestañas — PASS (run5, perfil17/19887)
 

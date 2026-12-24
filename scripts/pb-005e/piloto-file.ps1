@@ -4,9 +4,9 @@ $port = 19887
 $uri = [System.Uri]("ws://127.0.0.1:$port/session")
 $zipBase64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\AppData\Local\Temp\kilo\pb005e\evidence\pb005c-extension.zip"))
 $log = "$env:USERPROFILE\AppData\Local\Temp\kilo\pb005e\evidence\piloto-file5.log"
-$f1 = "file:///C:/Users/jotam/AppData/Local/Temp/kilo/pb005d/fixtures/page01.html"
-$f2 = "file:///C:/Users/jotam/AppData/Local/Temp/kilo/pb005d/fixtures/page02.html"
-$f2discard = "file:///C:/Users/jotam/AppData/Local/Temp/kilo/pb005d/fixtures/page02.html#discard"
+$f1 = "file:///" + ($env:USERPROFILE -replace '\\','/') + "/AppData/Local/Temp/kilo/pb005d/fixtures/page01.html"
+$f2 = "file:///" + ($env:USERPROFILE -replace '\\','/') + "/AppData/Local/Temp/kilo/pb005d/fixtures/page02.html"
+$f2discard = "file:///" + ($env:USERPROFILE -replace '\\','/') + "/AppData/Local/Temp/kilo/pb005d/fixtures/page02.html#discard"
 
 Add-Content -LiteralPath $log -Value ("=== PB-005E Piloto 2 pestanas file:// (run4) ===" + (Get-Date -Format o))
 
