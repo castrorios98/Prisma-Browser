@@ -19,7 +19,7 @@
 
 ## 3. Páginas de prueba
 
-Se crearon 15 páginas locales únicas en `C:\Users\jotam\AppData\Local\Temp\kilo\pb004\page1.html` a `page15.html`, cada una con identificador único, campo de formulario y carga ligera de JavaScript. Se usaron las mismas páginas para Firefox, Edge y Chrome.
+Se crearon 15 páginas locales únicas en `<carpeta-temporal-de-prueba>/page1.html` a `page15.html`, cada una con identificador único, campo de formulario y carga ligera de JavaScript. Se usaron las mismas páginas para Firefox, Edge y Chrome.
 
 ## 4. Metodología
 
@@ -75,3 +75,10 @@ No se probaron formularios con cambios, audio, videollamadas simuladas ni descar
 ## 9. Conclusión
 
 Firefox ESR mantiene una memoria privada estable alrededor de 678 MiB con 15 pestañas locales cargadas, comparable a Chrome y muy inferior a Edge en esta ejecución. Sin embargo, no se demostró ahorro por descarga de pestañas inactivas ni se alcanzó validar el 30% de ahorro provisional. Se requiere un método controlado para descargar pestañas inactivas (UI automation o extensión) antes de afirmar que una gestión propia de pestañas reducirá significativamente la RAM.
+
+## 10. Revisión técnica de PB-004 (23 diciembre, Costa Rica)
+Se verificó el informe `825d44c`. Firefox 15 pestañas: mediana 678,0 MiB, rango 677,3–679,3. Cinco: mediana 649,1 MiB. Una: conservar 834,9 en datos crudos; mediana de las tres corridas 566,2 MiB y rango 553,3–834,9, sin excluir a posteriori por ser alta. La comparación descriptiva con Chrome (una sola repetición) es aproximadamente 10,7% menos memoria; Edge también tiene una sola repetición posiblemente afectada por inicialización. No se acredita superioridad general ni el objetivo de 30%. Las pruebas funcionales, la muestra a 120 s y la descarga siguen pendientes.
+
+La falta de CLI no impide medir: Firefox documenta la descarga manual por menú contextual o `about:unloads` (https://support.mozilla.org/en-US/kb/unload-inactive-tabs-save-system-memory-firefox). Usar primero la interfaz nativa dentro de un perfil aislado; cerrar o contabilizar la pestaña interna auxiliar simétricamente para ambos escenarios. Registrar cuántas páginas se descargaron realmente, confirmar recarga selectiva, comparar con estado anterior a 30 y 120 s, repetir tres corridas válidas. No asumir que la descarga libera toda la memoria ni que restaura todos los formularios. Si se requiere automatización, API oficial `tabs.discard` (https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/discard) puede investigarse para una extensión local temporal estrictamente de ensayo y sujeta a autorización; no debe instalarse en perfiles personales ni convertirse en obligación del producto. No forzar presión de memoria o alterar seguridad.
+
+Registrar datos reproducibles sin rutas privadas ni capturas con identificadores personales. Se generalizó la ruta en el documento vigente; no se reescribió el historial. PB-004 partió del commit `3f33fcf`, anterior al HEAD revisado indicado; las revisiones se conservan con enlaces fijados en el índice. No compilar todavía.
