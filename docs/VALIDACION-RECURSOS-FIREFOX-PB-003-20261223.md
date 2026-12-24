@@ -96,3 +96,13 @@ Mientras no existan mediciones reales:
 - Documentar por separado configuración implementada, pruebas simuladas, pruebas reales y características no verificadas.
 
 No se han instalado dependencias ni descargado motores. Esta tarea queda pendiente hasta contar con Firefox instalado y autorización para las pruebas.
+
+## 7. Revisión de la entrega (23 de diciembre, hora de Costa Rica)
+
+Original `98f9cb1`. Las búsquedas documentadas no encontraron Firefox en PATH ni en las ubicaciones habituales de instalación; no descartan copias portátiles o instalaciones por usuario. No existen mediciones ni evidencia de ahorro. La fecha original se conserva (en UTC ya es 24 de diciembre).
+
+Antes de probar, verificar si hay una instalación alternativa y optar por Firefox ESR oficial de versión soportada, con autorización expresa solo para descargar/instalar el navegador (no el código fuente) y perfiles temporales separados. Registrar versión, recursos disponibles y detener si la prueba afecta al trabajo del usuario. No importar sus datos ni cambiar navegador predeterminado; no reiniciar ni cerrar aplicaciones ajenas.
+
+Excluir la reducción de procesos de contenido (`dom.ipc.processCount`) del primer ensayo. Mantener Fission, sandbox, aislamiento por sitio, actualizaciones y aceleración gráfica intactos. Verificar las preferencias contra el código/documentación de la versión exacta; una preferencia inexistente, ignorada o ya activa por defecto no es una optimización demostrada. Medir el efecto de descarga/restauración por separado y registrar diferencias de contenido. No confundir diagnósticos de memoria manuales con comportamiento estable del navegador. Referencia: https://support.mozilla.org/en-US/kb/firefox-uses-too-much-memory-or-cpu-resources.
+
+Esta entrega sigue bloqueada hasta autorización y disponibilidad de Firefox. No se fusiona ni despliega. La base original de la rama no incluyó la revisión posterior de PB-002; consultar el índice actualizado y conservar las decisiones de ambas revisiones. La decisión Android del widget único está en main, independiente de este ensayo Windows.
