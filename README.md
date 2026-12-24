@@ -46,6 +46,8 @@ No incluir todavía extensiones instalables por el usuario, cuentas propias, sin
 
 ## 3. Arquitectura candidata
 
+**Actualización PB-001/PB-002 (investigación, pendiente de pruebas):** Firefox ESR completo con parches mínimos es el candidato preferente para Windows. WebView2 permanece experimental por sus limitaciones de autenticación. La tabla conserva las primeras opciones históricas evaluadas; no es una arquitectura definitiva. ETP sirve como referencia de privacidad inicial, no como sustituto del bloqueador de anuncios exigido para uso diario. No se ha seleccionado una arquitectura definitiva.
+
 | Plataforma | Primera opción | Motivo y límite |
 |---|---|---|
 | Windows | Aplicación nativa C# (WPF) + WebView2 Evergreen, un entorno compartido | Aprovecha el motor instalado y permite suspender WebViews. Sigue siendo un motor Chromium; no garantiza ahorro. |
@@ -111,13 +113,20 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 
 ## 6. Fuentes técnicas iniciales
 
+- [Validación de recursos Firefox (PB-003)](docs/VALIDACION-RECURSOS-FIREFOX-PB-003-20261223.md): procedimiento pendiente; no se encontró Firefox instalado, sin mediciones.
+- [Decisión posterior: único widget Android](https://github.com/castrorios98/Prisma-Browser/blob/main/docs/ALCANCE-USO-DIARIO-Y-COMPATIBILIDAD-20261223.md#único-widget-de-android-barra-de-búsqueda-p1-decisión-del-propietario): requisito de uso diario en móvil y tablet, independiente del ensayo Windows.
+
 - [Cierre de alcance de uso diario y compatibilidad](docs/ALCANCE-USO-DIARIO-Y-COMPATIBILIDAD-20261223.md): requisitos esenciales y futuros, puerta de motor Windows, Android/tablet, PWA, distribución y recorridos de aceptación.
 
 - [Quejas de usuarios de navegadores y mejoras](docs/QUEJAS-DE-USUARIOS-Y-MEJORAS-20261223.md): problemas reales reportados, controles para usuarios y casos de regresión; complementar los lotes existentes sin añadir motores.
 
 - [Investigación de funcionamiento correcto y eficiencia](docs/INVESTIGACION-FUNCIONAMIENTO-Y-EFICIENCIA-20261223.md): arquitectura de pestañas, medición multiproceso, estabilidad, seguridad y 12 casos de aceptación. Complementa el plan por lotes.
 
-- [Validación de ahorro de recursos con Firefox (PB-003)](docs/VALIDACION-RECURSOS-FIREFOX-PB-003-20261223.md): bloqueo por ausencia de Firefox, preferencias candidatas, procedimiento de medición y criterio de aceptación.
+- [Estrategia ligera de desarrollo y mantenimiento sobre Firefox (PB-002)](docs/INVESTIGACION-ESTRATEGIA-FIREFOX-PB-002-20261223.md): artifact builds, proyectos derivados, simplificación, bloqueador sobre Gecko, requisitos y ruta de prototipo.
+
+- [Investigación y selección del motor para Windows (PB-001)](docs/INVESTIGACION-MOTOR-WINDOWS-PB-001-20261223.md): comparación de motores, compatibilidad, pruebas y revisión.
+
+- [Investigación de navegadores y herramientas abiertas con más de 1.000 estrellas](docs/INVESTIGACION-NAVEGADORES-20261223.md): candidatos, referencias, descartes y orden de evaluación.
 
 - [Microsoft: recomendaciones de rendimiento de WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/performance)
 - [Microsoft: WebView2 Evergreen y actualizaciones](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution)
@@ -126,4 +135,4 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 - [Mozilla: componentes para navegadores Android](https://github.com/mozilla-mobile/firefox-android/blob/main/docs/components.md)
 - [Google: buenas prácticas de autenticación y restricciones de WebViews](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)
 
-**Siguiente paso:** realizar la medición de referencia y aprobar el prototipo mínimo antes de implementar. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
+**Siguiente paso:** PB-003 permanece bloqueado para medición por no encontrarse Firefox. Con autorización, comprobar disponibilidad/instalar solo Firefox ESR oficial y medir perfiles aislados antes de aprobar un prototipo. Sin instalación, pruebas, gastos ni despliegue en esta etapa. No se ha elegido licencia de distribución.
