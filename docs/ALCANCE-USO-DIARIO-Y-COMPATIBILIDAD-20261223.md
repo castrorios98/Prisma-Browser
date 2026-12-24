@@ -60,6 +60,12 @@ La versión Android incluirá pantallas de teléfono y tablet, también horizont
 
 Fuente: [Android: aplicaciones adaptables](https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps), [guías de calidad para pantallas grandes](https://developer.android.com/guide/topics/large-screens/tier-2-overview).
 
+### Único widget de Android: barra de búsqueda (P1, decisión del propietario)
+
+Ofrecer un solo tipo de widget opcional para el lanzador de teléfonos y tablets Android: una barra horizontal con el isotipo de Prisma Browser, texto «Buscar o escribir dirección» e icono de búsqueda. Al tocarla, abrir el navegador directamente con la barra de dirección enfocada y el teclado disponible. Usar el buscador elegido por el usuario; no mostrar noticias, historial privado ni otros accesos. Adaptar el ancho al espacio del lanzador y mantener legibilidad en temas claro/oscuro.
+
+Usar un App Widget nativo y ligero (RemoteViews como candidato inicial; ver https://developer.android.com/develop/ui/views/appwidgets/overview). No cargar GeckoView, crear una pestaña, consultar la red, ejecutar servicios periódicos ni mantener el navegador despierto solamente por colocar el widget. No instalarlo automáticamente en la pantalla de inicio, ni ofrecer otros widgets. Reutilizar el recorrido de búsqueda existente; evitar duplicar sesiones al tocarlo repetidamente. Probar instalación manual, redimensionamiento, rotación, toque con app cerrada y abierta, búsqueda y dirección, retirada del widget, ausencia de actividad periódica y consumo en reposo. El requisito es para la primera versión Android apta para uso diario, no para el prototipo Windows. No implementado ni probado.
+
 ## 5. Distribución, mantenimiento y compatibilidad de versiones
 
 - Versionar cada entrega, indicar versión de app/motor/sistema compatible y disponer de una forma reproducible de build y actualización. Usar versiones estables del motor con correcciones de seguridad; nunca elegir uno obsoleto para ahorrar recursos.
@@ -90,6 +96,7 @@ Añadir estos recorridos a los casos existentes, reutilizando las pruebas PB cor
 | U4: multimedia | Video local y servicio autorizado, sonido, pantalla completa y volver; probar carga de GPU/CPU y que un modo ligero no corte actividad protegida. |
 | U5: privacidad y datos | Navegar normal y privado; cambiar permisos, limpiar solo una categoría de datos elegida y revisar que una app offline no pierda datos por suspensión. |
 | U6: móvil/tablet | Abrir enlace compartido, compartir URL, adjuntar archivo, volver atrás, cambiar orientación y pantalla dividida, utilizar teclado; sin duplicar sesiones o recarga artificial. |
+| U6B: widget de búsqueda Android | Colocarlo voluntariamente en teléfono y tablet, adaptar ancho, tocar y abrir la búsqueda existente; sin actividad de motor/red mientras está inactivo. |
 | U7: actualización | Actualizar una copia de prueba con favoritos, pestañas normales y preferencias, verificar versiones y migración; no restaurar privada. |
 | U8: salida e inicio | Cerrar todas las ventanas sin trabajo protegido, verificar procesos propios, reabrir con sesión normal perezosa o inicio limpio según configuración. UI local utilizable sin conexión. |
 
