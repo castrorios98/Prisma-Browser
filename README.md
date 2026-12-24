@@ -131,3 +131,5 @@ Medir tres repeticiones, en condiciones comparables. Contabilizar el proceso pri
 ## Encargo preparado — 24 dic 2026
 
 - [PB-005D: descarte controlado BiDi](docs/ENCARGO-PB-005D-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
+
+- [PB-005E: endpoint oficial /session y prueba](docs/ENCARGO-PB-005E-20261224.md): revisión de entrega previa y encargo preparado. Sin ejecución confirmada.
