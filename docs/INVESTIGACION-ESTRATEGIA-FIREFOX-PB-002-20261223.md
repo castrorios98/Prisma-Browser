@@ -117,3 +117,15 @@ No incluir extensiones instalables por el usuario, sincronización, cuentas ni i
 5. **Medición:** sin comparación real contra Firefox original no se puede afirmar ahorro.
 
 No se han descargado motores ni ejecutado pruebas. Esta investigación no autoriza instalación, programación, fusión ni despliegue.
+
+## 10. Revisión técnica de PB-002 (23 de diciembre de 2026)
+
+Entrega original `d47eb71`: investigación documental, no motor aprobado ni rendimiento probado. Se conserva Firefox ESR como candidato de prototipo con parches mínimos. La elección debe compararse con Firefox estable si existe una regresión relevante de compatibilidad o seguridad. El ciclo ESR reduce cambios mayores, pero no dispensa integrar los parches de seguridad y planificar la migración a la siguiente ESR antes del fin de soporte: https://support.mozilla.org/en-US/kb/firefox-esr-release-cycle.
+
+ETP protege de rastreadores y no equivale a un bloqueador general de publicidad. Puede utilizarse en la referencia inicial, pero el requisito del propietario de bloquear anuncios de forma integrada sigue siendo obligatorio para el navegador de uso diario. Comparar ETP solo con ETP más una integración publicitaria local mantenida, cubrir anuncios no rastreadores, filtros cosméticos y excepciones por sitio, y no duplicar trabajo de filtrado. Validar el caso PB-10 con el protocolo existente; elegir entre motor nativo y extensión integrada (sin instalación manual) según evidencia, no por preferencia abstracta. Fuente: https://support.mozilla.org/en-US/kb/trackers-and-scripts-firefox-blocks-enhanced-track.
+
+Los Artifact Builds reducen tiempo de compilación para ciertos cambios, pero requieren fuentes y artefactos compatibles (https://source.firefox.dev/docs/contributing/build/artifact_builds.html). No se confirma que cumplan los requisitos de distribución, identidad ni actualización; reservarlos para pruebas autorizadas, sin exigir su descarga para la primera medición.
+
+Próximo paso propuesto: comparar Firefox oficial sin modificar y un perfil temporal aislado con ajustes reversibles y verificados, sin alterar el perfil de uso diario ni compilar. Medir las mismas páginas y estados de pestaña; distinguir ahorro atribuible a preferencias, descarga de pestañas y bloqueo. Si una simple configuración ya logra el objetivo, no justificar un fork pesado sin ventajas adicionales. Cualquier instalación o descarga queda sujeta a autorización y comprobación de disco y memoria. No desactivar seguridad ni tocar aplicaciones ajenas.
+
+La rama original PB-002 partió de `ba36efe`, antes de las dos actualizaciones documentales de revisión de PB-001. Se recupera su contenido documental y el índice completo en esta rama sin fusión. No se modifica main.
