@@ -4,6 +4,10 @@ Navegador ligero para Windows y Android, con prioridad en el consumo de memoria,
 
 **Estado: diseño y ensayos de referencia.** Todavía no existe un navegador Prisma implementado. Se realizaron ensayos preliminares con Firefox ESR; el ahorro del 30% no está demostrado.
 
+## Estado y siguiente puerta de calidad
+
+El estado público continúa siendo de diseño y ensayos de referencia. Según el historial documental que sigue, PB-005F continúa siendo un antecedente de medición incompleta. La prioridad es validar el descarte y restauración de pestañas en un perfil de prueba aislado, con mediciones reproducibles del conjunto de procesos, antes de afirmar un ahorro de RAM o aprobar el navegador. La meta del 30 % no está demostrada. Los resultados de pruebas preliminares no equivalen a un navegador certificado.
+
 ## 1. Objetivo
 
 Navegar sin ocupar recursos innecesarios que podrían utilizar otras aplicaciones. No basta con una interfaz minimalista: el navegador debe conservar menos páginas ejecutándose a la vez y demostrar un menor impacto sobre el equipo.
