@@ -1,5 +1,7 @@
 # Prisma Browser
 
+**[Punto de reanudación — 26 de diciembre de 2026](docs/CONTINUIDAD-20261226.md)**: consultar primero para continuar el trabajo y preservar entregas anteriores.
+
 Navegador ligero para Windows y Android, con prioridad en el consumo de memoria, la facilidad de uso y la compatibilidad con la web actual. Proyecto del ecosistema Prisma.
 
 **Estado: diseño y ensayos de referencia.** Todavía no existe un navegador Prisma implementado. Se realizaron ensayos preliminares con Firefox ESR; el ahorro del 30% no está demostrado.
