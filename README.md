@@ -6,6 +6,8 @@ Navegador ligero para Windows y Android, con prioridad en el consumo de memoria,
 
 **Estado: diseño y ensayos de referencia.** Todavía no existe un navegador Prisma implementado. Se realizaron ensayos preliminares con Firefox ESR; el ahorro del 30% no está demostrado.
 
+**Decisión del propietario, 26 diciembre 22:02 CR:** Prisma Browser es una aplicación independiente; no conectarlo ni integrarlo al núcleo de Prisma AI, a su cuenta, cola, motores o chat. Compartir marca y estándar visual no implica dependencia funcional. Esta decisión prevalece sobre propuestas anteriores de integración. No modificar código por esta nota.
+
 ## Estado y siguiente puerta de calidad
 
 El estado público continúa siendo de diseño y ensayos de referencia. Según el historial documental que sigue, PB-005F continúa siendo un antecedente de medición incompleta. La prioridad es validar el descarte y restauración de pestañas en un perfil de prueba aislado, con mediciones reproducibles del conjunto de procesos, antes de afirmar un ahorro de RAM o aprobar el navegador. La meta del 30 % no está demostrada. Los resultados de pruebas preliminares no equivalen a un navegador certificado.
